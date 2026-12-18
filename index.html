@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101333">
+  <title>Мікі: Різдвяна ніч</title>
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rigs.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body data-scene="intro">
+  <div id="landscape" aria-hidden="true"></div>
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <header>
+    <div class="brand"><i class="icon" data-icon="star"></i><span id="brandName">Різдвяна історія</span></div>
+    <nav>
+      <button id="musicBtn" class="btn small" aria-pressed="false"><i class="icon" data-icon="music"></i><span>Музика: вимк.</span></button>
+      <button id="homeBtn" class="btn small" hidden><i class="icon" data-icon="home"></i><span>Меню</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="intro" class="scene" aria-labelledby="title">
+      <div class="copy">
+        <div class="chapter">Одна ніч · Вісім мешканців</div>
+        <h1 id="title"><span class="sr">Мікі: Різдвяна ніч</span><canvas id="logo" width="216" height="93" aria-hidden="true"></canvas></h1>
+        <h2>Різдво починається!</h2>
+        <p>Зазирни до кожного будинку та виріши, кому Мікі залишить подарунок.</p>
+        <div class="start">
+          <button class="btn primary" id="startBtn" title="ПОЧАТИ"><i class="icon" data-icon="gift"></i><span>Почати гру</span><i class="icon" data-icon="arrow"></i></button>
+          <button class="btn small" id="newBtn" hidden>Нова гра</button>
+        </div>
+      </div>
+      <div class="hero-wrap" aria-hidden="true"><canvas id="hero"></canvas></div>
+    </section>
+    <section id="map" class="scene" hidden aria-labelledby="mapTitle">
+      <div class="route-heading">
+        <h2 id="mapTitle" tabindex="-1">Різдвяний маршрут</h2>
+        <div class="meter">
+          <div id="progress" role="progressbar" aria-label="Відвідані будинки" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></div>
+          <span id="progressText"></span>
+        </div>
+        <button id="resultsBtn" class="btn primary small" hidden>Підсумки <i class="icon" data-icon="arrow"></i></button>
+      </div>
+      <div class="map-grid">
+        <div class="map-art" id="mapArt">
+          <img alt="Мапа засніженого селища" src="assets/village.webp">
+          <div id="lights" aria-hidden="true"></div>
+          <button id="mapBack" class="btn small" title="Меню" aria-label="Меню"><i class="icon back" data-icon="arrow"></i></button>
+        </div>
+        <div class="directory">
+          <h3>Обери будиночок</h3>
+          <div id="roster" aria-label="Мешканці"></div>
+          <p>Відвідані будинки можна відкрити знову та змінити рішення.</p>
+        </div>
+      </div>
+    </section>
+    <section id="resident" class="scene" hidden aria-labelledby="residentName">
+      <div class="room">
+        <div class="room-tools">
+          <button id="backBtn" class="btn small"><i class="icon back" data-icon="arrow"></i> На мапу</button>
+          <span id="residentStatus"></span>
+        </div>
+        <div class="interior">
+          <div class="fire"></div>
+          <div class="tree"></div>
+          <div class="indoors"><canvas id="santa" aria-label="Мікі"></canvas></div>
+        </div>
+      </div>
+      <article class="dossier">
+        <div class="paper">
+          <div class="kicker">Досьє мешканця</div>
+          <h2 id="residentName" tabindex="-1"></h2>
+          <div class="portrait"><canvas id="portrait" role="img"></canvas></div>
+        </div>
+        <div class="entries good">
+          <h3><i class="icon" data-icon="star"></i>Хороші справи</h3>
+          <ul id="good"></ul>
+        </div>
+        <div class="entries bad">
+          <h3><i class="icon" data-icon="skull"></i>Погані справи</h3>
+          <ul id="bad"></ul>
+        </div>
+      </article>
+      <div class="verdict">
+        <div class="prompt"><span>Вердикт:</span> <strong>Яке твоє рішення?</strong></div>
+        <div class="choices">
+          <button id="giftBtn" class="btn positive"><i class="icon" data-icon="gift"></i><span>Залишити подарунок</span><kbd>1</kbd></button>
+          <button id="denyBtn" title="Без подарунка" class="btn negative"><i class="icon" data-icon="no"></i><span>Не залишати подарунок</span><kbd>2</kbd></button>
+        </div>
+        <p class="keys">Клавіші 1 / 2 · Esc для повернення</p>
+      </div>
+    </section>
+    <section id="results" class="scene" hidden aria-labelledby="resultHeading">
+      <div class="chapter">Фінал різдвяної ночі</div>
+      <h2 id="resultHeading" tabindex="-1">Усі будинки відвідано!</h2>
+      <p>Ось як минула ніч Мікі.</p>
+      <div class="metrics">
+        <div class="yes"><strong id="giftCount">0</strong><span>З подарунком</span></div>
+        <div class="no"><strong id="denyCount">0</strong><span>Без подарунка</span></div>
+        <div><strong id="allCount">8/8</strong><span>Відвідано</span></div>
+      </div>
+      <ul id="resultList"></ul>
+      <div class="actions">
+        <button class="btn" id="resultBack"><i class="icon back" data-icon="arrow"></i> На мапу</button>
+        <button class="btn primary" id="restartBtn">Грати знову</button>
+      </div>
+    </section>
+  </main>
+  <footer><i class="icon" data-icon="save"></i><span id="saveNote">Прогрес зберігається на цьому пристрої.</span></footer>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <i class="icon" data-icon="star"></i>
+    <h2 id="resetTitle">Почати спочатку?</h2>
+    <p>Усі поточні рішення буде скинуто.</p>
+    <div class="actions">
+      <button class="btn" id="cancelReset" autofocus>Скасувати</button>
+      <button class="btn primary" id="confirmReset">Нова гра</button>
+    </div>
+  </dialog>
+  <audio id="music" loop preload="none" src="assets/music.mp3"></audio>
+</body>
+</html>
